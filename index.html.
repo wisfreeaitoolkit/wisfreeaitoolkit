@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover useful AI tools for writing, studying, design, video and productivity.">
+<title>FreeAI Toolkit - Discover the Best AI Tools</title>
+<style>
+:root {
+  --blue: #5145e5;
+  --dark: #17172b;
+  --muted: #686981;
+  --bg: #f7f8fc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--dark);
+  background: var(--bg);
+}
+header {
+  background: white;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+.logo { font-size: 23px; font-weight: 800; }
+.logo span { color: var(--blue); }
+nav a {
+  color: var(--dark);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 14px;
+}
+.hero {
+  text-align: center;
+  padding: 75px 20px 55px;
+  background: linear-gradient(135deg,#eeeeff,#f8f7ff,#e9f5ff);
+}
+.tag {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+h1 {
+  font-size: clamp(35px,6vw,58px);
+  margin: 18px auto;
+  max-width: 750px;
+  line-height: 1.12;
+}
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.search {
+  max-width: 580px;
+  margin: 30px auto 0;
+  display: flex;
+  background: white;
+  padding: 7px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px #22222210;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  padding: 13px;
+  font-size: 15px;
+}
+.search button, .visit {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  text-decoration: none;
+}
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 45px 22px;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+h2 { font-size: 25px; }
+.filters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 20px 0 28px;
+}
+.filter {
+  padding: 10px 16px;
+  border: 1px solid #e5e5ee;
+  background: white;
+  border-radius: 30px;
+  cursor: pointer;
+  color: #555;
+}
+.filter.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(235px,1fr));
+  gap: 20px;
+}
+.card {
+  background: white;
+  padding: 23px;
+  border-radius: 15px;
+  border: 1px solid #ededf4;
+  transition: .2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #22222210;
+}
+.tool-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f0efff;
+  font-size: 25px;
+}
+.card h3 { margin-bottom: 8px; }
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 44px;
+}
+.category {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--blue);
+  background: #f0efff;
+  padding: 6px 9px;
+  border-radius: 20px;
+  margin: 5px 0 15px;
+}
+.visit {
+  display: inline-block;
+  font-size: 13px;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px;
+  display: none;
+}
+.about {
+  background: white;
+  padding: 45px 25px;
+  text-align: center;
+  border-radius: 16px;
+  margin-top: 55px;
+}
+.about p {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  line-height: 1.7;
+}
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+footer a { color: var(--blue); }
+@media(max-width:600px) {
+  header { padding: 17px 5%; }
+  nav a { margin-left: 10px; font-size: 12px; }
+  .hero { padding-top: 55px; }
+  .search button { padding: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FreeAI <span>Toolkit</span></div>
+  <nav>
+    <a href="#tools">Explore tools</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">YOUR AI DISCOVERY HUB</div>
+  <h1>Find the right AI tool for your next big idea.</h1>
+  <p>Discover helpful AI tools for work, study, creativity and everyday life.</p>
+  <div class="search">
+    <input id="search" type="search"
+      placeholder="Search AI tools..." aria-label="Search AI tools">
+    <button onclick="renderTools()">Search</button>
+  </div>
+</section>
+
+<main id="tools">
+  <div class="section-heading">
+    <h2>Explore AI tools</h2>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter active" data-category="All">All tools</button>
+    <button class="filter" data-category="Writing">Writing</button>
+    <button class="filter" data-category="Design">Design</button>
+    <button class="filter" data-category="Research">Research</button>
+    <button class="filter" data-category="Video">Video</button>
+    <button class="filter" data-category="Productivity">Productivity</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">No tools found. Try another search.</div>
+
+  <section class="about" id="about">
+    <h2>About FreeAI Toolkit</h2>
+    <p>Our mission is to make discovering useful AI tools simple.
+    Explore helpful resources, compare options and find tools
+    that can make your everyday work easier.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 FreeAI Toolkit. All rights reserved.</p>
+  <p>Always check each tool's current pricing and terms.</p>
+  <p>Some links may become affiliate links in the future.
+  We will disclose any paid partnerships.</p>
+</footer>
+
+<script>
+const tools = [
+  {
+    name:"ChatGPT",
+    icon:"🤖",
+    category:"Writing",
+    description:"Get help with writing, ideas, learning and everyday questions.",
+    url:"https://chatgpt.com/"
+  },
+  {
+    name:"Google Gemini",
+    icon:"✨",
+    category:"Productivity",
+    description:"Explore Google's AI assistant for ideas, tasks and learning.",
+    url:"https://gemini.google.com/"
+  },
+  {
+    name:"Canva",
+    icon:"🎨",
+    category:"Design",
+    description:"Create graphics, presentations and social media designs.",
+    url:"https://www.canva.com/"
+  },
+  {
+    name:"Perplexity",
+    icon:"🔎",
+    category:"Research",
+    description:"Explore answers to questions with linked research sources.",
+    url:"https://www.perplexity.ai/"
+  },
+  {
+    name:"Grammarly",
+    icon:"✍️",
+    category:"Writing",
+    description:"Check writing, grammar and clarity.",
+    url:"https://www.grammarly.com/"
+  },
+  {
+    name:"CapCut",
+    icon:"🎬",
+    category:"Video",
+    description:"Edit videos and create content for social media.",
+    url:"https://www.capcut.com/"
+  },
+  {
+    name:"Notion",
+    icon:"📝",
+    category:"Productivity",
+    description:"Organize notes, projects and your daily work.",
+    url:"https://www.notion.com/"
+  },
+  {
+    name:"Adobe Firefly",
+    icon:"🖼️",
+    category:"Design",
+    description:"Explore AI-powered image and creative design tools.",
+    url:"https://firefly.adobe.com/"
+  },
+  {
+    name:"Runway",
+    icon:"🎥",
+    category:"Video",
+    description:"Explore AI tools for video creation and editing.",
+    url:"https://runwayml.com/"
+  },
+  {
+    name:"DeepL",
+    icon:"🌍",
+    category:"Writing",
+    description:"Translate text and improve multilingual communication.",
+    url:"https://www.deepl.com/"
+  }
+];
+
+let activeCategory = "All";
+
+function renderTools() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const filtered = tools.filter(tool => {
+    const matchesCategory = activeCategory === "All" ||
+      tool.category === activeCategory;
+    const matchesSearch =
+      (tool.name + " " + tool.description + " " + tool.category)
+      .toLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
+  });
+
+  document.getElementById("grid").innerHTML = filtered.map(tool => `
+    <article class="card">
+      <div class="tool-icon">${tool.icon}</div>
+      <h3>${tool.name}</h3>
+      <p>${tool.description}</p>
+      <span class="category">${tool.category}</span><br>
+      <a class="visit" href="${tool.url}"
+         target="_blank" rel="noopener noreferrer">Visit website ↗</a>
+    </article>
+  `).join("");
+
+  document.getElementById("empty").style.display =
+    filtered.length ? "none" : "block";
+}
+
+document.getElementById("search").addEventListener("input", renderTools);
+
+document.getElementById("filters").addEventListener("click", event => {
+  const button = event.target.closest("button[data-category]");
+  if (!button) return;
+  activeCategory = button.dataset.category;
+  document.querySelectorAll(".filter").forEach(item =>
+    item.classList.toggle("active", item === button)
+  );
+  renderTools();
+});
+
+renderTools();
+</script>
+
+</body>
+</html>
