@@ -1,3 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover 50+ useful AI tools for writing, research, design, video, coding and productivity.">
+<meta name="theme-color" content="#101126">
+<title>WisFree AI Toolkit | Discover AI Tools</title>
+<style>
+:root {
+  --bg:#101126;
+  --panel:#191b35;
+  --panel2:#202342;
+  --text:#f6f6ff;
+  --muted:#a7a9c4;
+  --accent:#8b7cff;
+  --accent2:#5c9cff;
+  --border:#303252;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;line-height:1.6
+}
+a{color:inherit}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:19px 7%;background:#14152bea;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;color:var(--muted);font-size:14px}
+nav a:hover{color:white}
+.hero{
+  text-align:center;padding:90px 20px 75px;
+  background:radial-gradient(ellipse at 50% 0%,#41358a 0%,#222044 38%,#101126 76%)
+}
+.tag{
+  display:inline-block;padding:7px 14px;border:1px solid #8274e7;
+  border-radius:30px;color:#c6bdff;font-size:12px;
+  letter-spacing:1.5px;font-weight:bold
+}
+h1{
+  max-width:850px;margin:22px auto 15px;
+  font-size:clamp(37px,6vw,65px);line-height:1.12;letter-spacing:-2px
+}
+.gradient{
+  background:linear-gradient(90deg,#a99aff,#70c6ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{max-width:650px;margin:0 auto;color:#c2c3dd;font-size:17px}
+.search{
+  max-width:650px;margin:30px auto 0;padding:7px;
+  display:flex;background:white;border-radius:13px;
+  box-shadow:0 12px 40px #0005
+}
+.search input{
+  flex:1;min-width:0;border:0;outline:0;padding:13px;
+  font-size:15px;color:#202039;background:transparent
+}
+.search button,.primary{
+  background:linear-gradient(120deg,#7664ee,#5297ed);
+  color:white;border:0;border-radius:9px;padding:12px 21px;
+  font-weight:bold;cursor:pointer;text-decoration:none
+}
+.stats{
+  display:flex;justify-content:center;gap:55px;
+  margin-top:35px;flex-wrap:wrap
+}
+.stat strong{display:block;font-size:23px}
+.stat span{font-size:12px;color:#c2c3dd}
+main{max-width:1200px;margin:auto;padding:55px 22px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:15px}
+h2{font-size:27px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.featured{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:17px;margin:24px 0 55px
+}
+.feature{
+  background:linear-gradient(140deg,#292653,#1b2041);
+  padding:22px;border:1px solid #454276;border-radius:15px
+}
+.feature .icon{font-size:30px}
+.feature h3{margin:9px 0 3px}
+.feature p{font-size:13px;color:#c2c3dd;margin:0 0 15px}
+.feature a{font-size:13px;color:#c1b6ff;text-decoration:none}
+.directory-head{margin-top:20px}
+.filters{
+  display:flex;gap:9px;flex-wrap:wrap;margin:22px 0
+}
+.filter{
+  background:var(--panel);color:var(--muted);
+  border:1px solid var(--border);padding:9px 15px;
+  border-radius:30px;cursor:pointer;font-size:13px
+}
+.filter.active,.filter:hover{
+  color:white;background:#5c4dcc;border-color:#8b7cff
+}
+.results{color:var(--muted);font-size:13px;margin-bottom:15px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
+  gap:17px
+}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:20px;display:flex;flex-direction:column;
+  transition:.2s
+}
+.card:hover{
+  transform:translateY(-4px);border-color:#7163d9;
+  box-shadow:0 12px 28px #0003
+}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.tool-icon{
+  width:46px;height:46px;display:grid;place-items:center;
+  background:var(--panel2);border-radius:12px;font-size:24px
+}
+.price{
+  font-size:10px;color:#a8e6c0;background:#183c32;
+  padding:5px 9px;border-radius:20px
+}
+.card h3{margin:15px 0 5px;font-size:17px}
+.card p{color:var(--muted);font-size:13px;min-height:60px;margin:0 0 12px}
+.category{
+  color:#bdb3ff;background:#302c55;
+  display:inline-block;width:max-content;
+  font-size:11px;padding:5px 9px;border-radius:20px;margin-bottom:16px
+}
+.visit{
+  margin-top:auto;display:block;text-align:center;
+  padding:10px;background:#34305d;color:white;
+  border-radius:8px;text-decoration:none;font-size:13px;font-weight:bold
+}
+.visit:hover{background:#6150c8}
+.empty{text-align:center;color:var(--muted);padding:40px;display:none}
+.about{
+  margin-top:65px;padding:40px 25px;text-align:center;
+  border:1px solid var(--border);border-radius:18px;
+  background:linear-gradient(140deg,#1b1c38,#202344)
+}
+.about p{max-width:700px;margin:auto;color:var(--muted)}
+footer{
+  text-align:center;border-top:1px solid var(--border);
+  padding:30px 15px;color:var(--muted);font-size:12px
+}
+footer a{color:#bdb3ff}
+@media(max-width:600px){
+  header{padding:15px 5%;flex-wrap:wrap;gap:12px}
+  nav{gap:13px}
+  nav a{font-size:12px}
+  .hero{padding:65px 17px 55px}
+  .stats{gap:25px}
+  .search button{padding:10px}
+  main{padding:38px 16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">WisFree <span>AI Toolkit</span></div>
+  <nav>
+    <a href="#tools">Explore tools</a>
+    <a href="#featured">Featured</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">YOUR AI DISCOVERY HUB</div>
+  <h1>Discover AI tools.<br><span class="gradient">Create without limits.</span></h1>
+  <p>Explore helpful AI tools for writing, learning, research, design, video, coding and everyday productivity.</p>
+  <div class="search">
+    <input id="search" type="search" placeholder="Search 50+ AI tools..." aria-label="Search AI tools">
+    <button id="searchButton">Search</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="totalCount">50+</strong><span>AI tools</span></div>
+    <div class="stat"><strong>8</strong><span>Categories</span></div>
+    <div class="stat"><strong>100%</strong><span>Easy discovery</span></div>
+  </div>
+</section>
+
+<main>
+  <section id="featured">
+    <div class="section-title">
+      <div><h2>⭐ Featured tools</h2><p class="sub">A few popular places to start exploring.</p></div>
+    </div>
+    <div class="featured">
+      <article class="feature">
+        <div class="icon">🤖</div><h3>ChatGPT</h3>
+        <p>Chat, learn, brainstorm and create.</p>
+        <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Explore ChatGPT ↗</a>
+      </article>
+      <article class="feature">
+        <div class="icon">🎨</div><h3>Canva</h3>
+        <p>Design presentations and creative content.</p>
+        <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Explore Canva ↗</a>
+      </article>
+      <article class="feature">
+        <div class="icon">🔎</div><h3>Perplexity</h3>
+        <p>Research questions and explore sources.</p>
+        <a href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Explore Perplexity ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="tools" class="directory-head">
+    <h2>Explore the AI directory</h2>
+    <p class="sub">Find the right tool for your next idea.</p>
+    <div class="filters" id="filters"></div>
+    <div class="results" id="results"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">No tools found. Try another search or category.</div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About WisFree AI Toolkit</h2>
+    <p>Our mission is to make discovering useful AI tools simple. Browse different categories, explore each service and check its current features and pricing before signing up. We help you find useful resources in one place.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 WisFree AI Toolkit. All rights reserved.</p>
+  <p>Tools are owned by their respective creators. Pricing and free-plan availability may change.</p>
+  <p>WisFree is an independent directory and is not affiliated with the listed services.</p>
+</footer>
+
+<script>
+const tools = [
+{name:"ChatGPT",icon:"🤖",category:"Chat & Assistants",price:"Free plan",description:"Ask questions, write, brainstorm and learn.",url:"https://chatgpt.com/"},
+{name:"Google Gemini",icon:"✨",category:"Chat & Assistants",price:"Free plan",description:"Google's AI assistant for everyday tasks.",url:"https://gemini.google.com/"},
+{name:"Claude",icon:"🧠",category:"Chat & Assistants",price:"Free plan",description:"An AI assistant for writing, analysis and coding.",url:"https://claude.ai/"},
+{name:"Microsoft Copilot",icon:"💠",category:"Chat & Assistants",price:"Free plan",description:"AI assistance for questions and everyday work.",url:"https://copilot.microsoft.com/"},
+{name:"Perplexity",icon:"🔎",category:"Research",price:"Free plan",description:"Explore answers with linked web sources.",url:"https://www.perplexity.ai/"},
+{name:"Poe",icon:"💬",category:"Chat & Assistants",price:"Free plan",description:"Explore different AI assistants and bots.",url:"https://poe.com/"},
+{name:"HuggingChat",icon:"🤗",category:"Chat & Assistants",price:"Free",description:"Chat with open AI models.",url:"https://huggingface.co/chat/"},
+{name:"Le Chat",icon:"🌟",category:"Chat & Assistants",price:"Free plan",description:"Try Mistral's conversational AI assistant.",url:"https://chat.mistral.ai/"},
+{name:"NotebookLM",icon:"📚",category:"Research",price:"Free",description:"Explore and summarize your own research sources.",url:"https://notebooklm.google.com/"},
+{name:"Pi",icon:"🌈",category:"Chat & Assistants",price:"Free",description:"A conversational AI companion.",url:"https://pi.ai/"},
+
+{name:"Grammarly",icon:"✍️",category:"Writing",price:"Free plan",description:"Improve grammar, spelling and writing clarity.",url:"https://www.grammarly.com/"},
+{name:"QuillBot",icon:"📝",category:"Writing",price:"Free plan",description:"Paraphrase, summarize and improve writing.",url:"https://quillbot.com/"},
+{name:"DeepL",icon:"🌍",category:"Writing",price:"Free plan",description:"Translate text across different languages.",url:"https://www.deepl.com/"},
+{name:"LanguageTool",icon:"🔤",category:"Writing",price:"Free plan",description:"Check grammar and spelling in your writing.",url:"https://languagetool.org/"},
+{name:"Wordtune",icon:"📖",category:"Writing",price:"Free plan",description:"Rewrite and refine sentences and paragraphs.",url:"https://www.wordtune.com/"},
+{name:"Rytr",icon:"🖊️",category:"Writing",price:"Free plan",description:"Generate drafts and marketing copy.",url:"https://rytr.me/"},
+{name:"Writesonic",icon:"⚡",category:"Writing",price:"Free plan",description:"Explore AI writing and content creation.",url:"https://writesonic.com/"},
+{name:"Copy.ai",icon:"📋",category:"Writing",price:"Free plan",description:"Create marketing and business content.",url:"https://www.copy.ai/"},
+{name:"Hemingway Editor",icon:"📗",category:"Writing",price:"Free web editor",description:"Make writing clearer and easier to read.",url:"https://hemingwayapp.com/"},
+{name:"Smodin",icon:"📄",category:"Writing",price:"Free plan",description:"Explore writing, rewriting and summarizing tools.",url:"https://smodin.io/"},
+
+{name:"Elicit",icon:"🔬",category:"Research",price:"Free plan",description:"Discover and analyze academic research papers.",url:"https://elicit.com/"},
+{name:"Consensus",icon:"📊",category:"Research",price:"Free plan",description:"Search scientific studies and research findings.",url:"https://consensus.app/"},
+{name:"Semantic Scholar",icon:"🎓",category:"Research",price:"Free",description:"Find academic papers and research literature.",url:"https://www.semanticscholar.org/"},
+{name:"ResearchRabbit",icon:"🐇",category:"Research",price:"Free",description:"Discover related academic papers and authors.",url:"https://www.researchrabbit.ai/"},
+{name:"SciSpace",icon:"🧪",category:"Research",price:"Free plan",description:"Read and understand scientific papers.",url:"https://scispace.com/"},
+
+{name:"Canva",icon:"🎨",category:"Image & Design",price:"Free plan",description:"Create graphics, presentations and designs.",url:"https://www.canva.com/"},
+{name:"Adobe Firefly",icon:"🖼️",category:"Image & Design",price:"Free credits",description:"Create images and explore generative design.",url:"https://firefly.adobe.com/"},
+{name:"Leonardo AI",icon:"🦁",category:"Image & Design",price:"Free tokens",description:"Generate creative images and artwork.",url:"https://leonardo.ai/"},
+{name:"Ideogram",icon:"💡",category:"Image & Design",price:"Free plan",description:"Generate images and designs from prompts.",url:"https://ideogram.ai/"},
+{name:"Microsoft Designer",icon:"🪄",category:"Image & Design",price:"Free plan",description:"Create designs and images with AI.",url:"https://designer.microsoft.com/"},
+{name:"Playground",icon:"🛝",category:"Image & Design",price:"Free plan",description:"Explore AI-powered image creation.",url:"https://playground.com/"},
+{name:"remove.bg",icon:"✂️",category:"Image & Design",price:"Free preview",description:"Remove image backgrounds automatically.",url:"https://www.remove.bg/"},
+{name:"Photopea",icon:"📸",category:"Image & Design",price:"Free with ads",description:"Edit images in a browser-based editor.",url:"https://www.photopea.com/"},
+
+{name:"CapCut",icon:"🎬",category:"Video & Audio",price:"Free plan",description:"Edit videos and create social media content.",url:"https://www.capcut.com/"},
+{name:"Runway",icon:"🎥",category:"Video & Audio",price:"Free credits",description:"Explore AI video generation and editing.",url:"https://runwayml.com/"},
+{name:"Pika",icon:"🪄",category:"Video & Audio",price:"Free plan",description:"Create videos using AI prompts and images.",url:"https://pika.art/"},
+{name:"Luma Dream Machine",icon:"🌙",category:"Video & Audio",price:"Free plan",description:"Explore AI-generated video creation.",url:"https://lumalabs.ai/dream-machine"},
+{name:"VEED",icon:"📹",category:"Video & Audio",price:"Free plan",description:"Edit videos and add subtitles online.",url:"https://www.veed.io/"},
+{name:"Descript",icon:"🎙️",category:"Video & Audio",price:"Free plan",description:"Edit audio and video using text-based tools.",url:"https://www.descript.com/"},
+{name:"InVideo AI",icon:"🎞️",category:"Video & Audio",price:"Free plan",description:"Create videos from text prompts.",url:"https://invideo.io/"},
+{name:"ElevenLabs",icon:"🗣️",category:"Video & Audio",price:"Free plan",description:"Generate realistic AI speech and voices.",url:"https://elevenlabs.io/"},
+{name:"Suno",icon:"🎵",category:"Video & Audio",price:"Free plan",description:"Create songs using text prompts.",url:"https://suno.com/"},
+{name:"Udio",icon:"🎧",category:"Video & Audio",price:"Free plan",description:"Experiment with AI music creation.",url:"https://www.udio.com/"},
+
+{name:"Cursor",icon:"⌨️",category:"Coding",price:"Free plan",description:"An AI-powered code editor.",url:"https://cursor.com/"},
+{name:"GitHub Copilot",icon:"🐙",category:"Coding",price:"Free plan",description:"Get AI coding suggestions and assistance.",url:"https://github.com/features/copilot"},
+{name:"Replit",icon:"💻",category:"Coding",price:"Free plan",description:"Build and run projects in your browser.",url:"https://replit.com/"},
+{name:"Windsurf",icon:"🏄",category:"Coding",price:"Free plan",description:"Explore an AI-powered development environment.",url:"https://windsurf.com/"},
+{name:"Bolt",icon:"⚡",category:"Coding",price:"Free tokens",description:"Build web apps from prompts in your browser.",url:"https://bolt.new/"},
+{name:"Lovable",icon:"💜",category:"Coding",price:"Free credits",description:"Create web applications using natural language.",url:"https://lovable.dev/"},
+{name:"v0",icon:"▲",category:"Coding",price:"Free credits",description:"Generate user interfaces from text prompts.",url:"https://v0.app/"},
+{name:"Tabnine",icon:"🧩",category:"Coding",price:"Free plan",description:"AI code completion and developer assistance.",url:"https://www.tabnine.com/"},
+
+{name:"Notion",icon:"📓",category:"Productivity",price:"Free plan",description:"Organize notes, projects and everyday work.",url:"https://www.notion.com/"},
+{name:"Gamma",icon:"📊",category:"Productivity",price:"Free credits",description:"Create presentations and documents with AI.",url:"https://gamma.app/"},
+{name:"Trello",icon:"📌",category:"Productivity",price:"Free plan",description:"Organize projects and tasks with boards.",url:"https://trello.com/"},
+{name:"Zapier",icon:"🔗",category:"Productivity",price:"Free plan",description:"Automate tasks between online applications.",url:"https://zapier.com/"},
+{name:"Otter.ai",icon:"🦦",category:"Productivity",price:"Free plan",description:"Transcribe and summarize meetings.",url:"https://otter.ai/"},
+{name:"Fathom",icon:"🔊",category:"Productivity",price:"Free plan",description:"Record and summarize online meetings.",url:"https://fathom.video/"},
+{name:"ClickUp",icon:"✅",category:"Productivity",price:"Free plan",description:"Manage tasks, projects and team workflows.",url:"https://clickup.com/"},
+{name:"Mem",icon:"🧠",category:"Productivity",price:"Free plan",description:"Organize notes and connected knowledge.",url:"https://mem.ai/"}
+];
+
+let activeCategory = "All";
+const categories = ["All",...new Set(tools.map(t=>t.category))];
+const filters = document.getElementById("filters");
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+
+document.getElementById("totalCount").textContent = tools.length + "+";
+
+categories.forEach(category=>{
+  const button=document.createElement("button");
+  button.className="filter"+(category==="All"?" active":"");
+  button.textContent=category==="All"?"All tools":category;
+  button.dataset.category=category;
+  filters.appendChild(button);
+});
+
+function renderTools(){
+  const query=search.value.trim().toLowerCase();
+  const filtered=tools.filter(tool=>{
+    const categoryMatch=activeCategory==="All"||tool.category===activeCategory;
+    const searchMatch=(tool.name+" "+tool.description+" "+tool.category).toLowerCase().includes(query);
+    return categoryMatch&&searchMatch;
+  });
+
+  document.getElementById("results").textContent=
+    "Showing "+filtered.length+" of "+tools.length+" tools";
+
+  grid.innerHTML=filtered.map(tool=>`
+    <article class="card">
+      <div class="card-top">
+        <div class="tool-icon">${tool.icon}</div>
+        <span class="price">${tool.price}</span>
+      </div>
+      <h3>${tool.name}</h3>
+      <p>${tool.description}</p>
+      <span class="category">${tool.category}</span>
+      <a class="visit" href="${tool.url}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>
+    </article>
+  `).join("");
+
+  document.getElementById("empty").style.display=filtered.length?"none":"block";
+}
+
+filters.addEventListener("click",event=>{
+  const button=event.target.closest("button[data-category]");
+  if(!button)return;
+  activeCategory=button.dataset.category;
+  filters.querySelectorAll(".filter").forEach(item=>{
+    item.classList.toggle("active",item===button);
+  });
+  renderTools();
+});
+
+search.addEventListener("input",renderTools);
+document.getElementById("searchButton").addEventListener("click",renderTools);
+search.addEventListener("keydown",event=>{
+  if(event.key==="Enter")renderTools();
+});
+
+renderTools();
+</script>
+</body>
+</html>
 const tools = [© 2026 WisFree AI Toolkit. All rights reserved.© 2026 FreeAI Toolkit. All rights reserved.<h2>About WisFree AI Toolkit</h2><h2>About FreeAI Toolkit</h2><div class="logo">WisFree <span>AI Toolkit</span></div><div class="logo">FreeAI <span>Toolkit</span></div><title>WisFree AI Toolkit - Discover Free AI Tools</title><title>FreeAI Toolkit - Discover the Best AI Tools</title>
 <!DOCTYPE html>
 <html lang="en">
